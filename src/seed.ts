@@ -4,13 +4,10 @@ import { User, UserLevel, AccountStatus } from './modules/users/entities/user.en
 
 const AppDataSource = new DataSource({
   type: 'postgres',
-  host: 'localhost',
-  port: 5432,
-  username: 'admin',
-  password: 'secret123',
-  database: 'staff_db',
+  url: 'postgresql://staff_db_mj48_user:xDrInDf4aOK4JhkSg5XseM6JHY6lM1vB@dpg-d8v2ibnavr4c73ftiql0-a/staff_db_mj48',
   entities: [User],
   synchronize: false,
+  ssl: { rejectUnauthorized: false },
 });
 
 async function seed() {
